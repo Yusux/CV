@@ -2,9 +2,14 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[fontset=mac]{ctex}
+\setCJKmainfont{Songti SC}[
+  UprightFont = * Regular,
+  BoldFont    = * Black,
+  ItalicFont  = Kaiti SC Regular
+]
 \setmainfont{Times New Roman}
 
-\usepackage[vmargin=1.4cm, hmargin=1.5cm]{geometry}
+\usepackage[top=1.90cm, bottom=1.65cm, hmargin=1.65cm]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{xcolor}
@@ -12,7 +17,7 @@
 \usepackage{ragged2e}
 \usepackage{hyperref}
 
-\linespread{1.08}
+\linespread{1.14}
 \pagestyle{empty}
 
 \hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue}
@@ -31,34 +36,30 @@
 % Layout
 % ---------------------------------------------------------------------------
 \titleformat{\section}{\Large\bfseries}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{14pt}{7pt}
+\titlespacing{\section}{0pt}{14pt}{6.5pt}
 
 \newcommand{\cvbullet}{\raisebox{0.35ex}{\rule{2.3pt}{2.3pt}}}
 \setlist[itemize]{leftmargin=18pt, labelindent=7.85pt, labelwidth=2.3pt,
   labelsep=7.85pt, align=left, label=\cvbullet, parsep=0pt, partopsep=0pt,
-  itemsep=1.8pt, topsep=3pt}
+  itemsep=3.0pt, topsep=2.8pt}
 
-% Bullet list for short items; entry list puts a 6pt gap between entries.
+% Bullet list for short items; entry list puts a gap between entries.
 \newenvironment{bullets}{\begin{itemize}}{\end{itemize}}
-\newenvironment{entries}{\begin{itemize}[itemsep=7pt, topsep=3pt]}{\end{itemize}}
+\newenvironment{entries}{\begin{itemize}[itemsep=8.0pt, topsep=2.5pt]}{\end{itemize}}
+
+\newcommand{\pubGroup}[1]{{\noindent\normalsize\textbf{#1}\par}\vspace{0.5pt}}
 
 % Left text (wraps) with right-aligned text on the same row.
 \newsavebox{\rightbox}
 \newcommand{\alignedRow}[2]{%
   \sbox{\rightbox}{#2}%
   \noindent
-  \begin{tabular*}{\linewidth}{@{}p{\dimexpr\linewidth-\wd\rightbox-1em\relax}@{\hspace{1em}}r@{}}
+  \begin{tabular*}{\linewidth}[t]{@{}p{\dimexpr\linewidth-\wd\rightbox-1em\relax}@{\hspace{1em}}r@{}}
     {\raggedright #1\par} & #2 \\
   \end{tabular*}\par
 }
 
-\definecolor{authorgray}{gray}{0.50}
-% Justified paragraph; prints nothing when left empty, so an entry can wait for its text.
-\newcommand{\overview}[1]{%
-  \if\relax\detokenize{#1}\relax\else
-    \vspace{3pt}{\small\justifying\noindent\textbf{简介：}\ignorespaces#1\par}%
-  \fi
-}
+\definecolor{authorgray}{gray}{0.46}
 
 % ---------------------------------------------------------------------------
 % Entry commands
@@ -69,16 +70,16 @@
   \begin{bullets} #3 \end{bullets}
 }
 
-% \experienceEntry{Organization}{Dates}{Role}{Advisor / Location}
-\newcommand{\experienceEntry}[4]{%
-  \item
-  \begin{tabular*}{\linewidth}[t]{@{}p{0.74\linewidth}@{\extracolsep{\fill}}r@{}}
-    \textbf{#1} & #2 \\
-    \textit{#3} & \textit{#4} \\
-  \end{tabular*}
+% Justified sub-bullets for publications and projects; prints nothing when empty.
+\newcommand{\points}[1]{%
+  \if\relax\detokenize{#1}\relax\else
+    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=2.5pt, topsep=3.2pt]
+      \small\justifying #1
+    \end{itemize}
+  \fi
 }
 
-% \publication[optional URL for the title]{Title}{Authors}{Venue or status}{Overview}
+% \publication[optional URL for the title]{Title}{Authors}{Venue or status}{bullets}
 \newsavebox{\pubmetabox}
 \newcommand{\publication}[5][]{%
   \item
@@ -87,24 +88,24 @@
     \sbox{\pubmetabox}{\footnotesize\textbf{\pubWidestMeta}}%
     \noindent
     \begin{tabular*}{\linewidth}[t]{@{}p{\dimexpr\linewidth-\wd\pubmetabox-12pt\relax}@{\hspace{10pt}}p{\dimexpr\wd\pubmetabox+2pt\relax}@{}}
-      {\raggedright\textbf{\if\relax\detokenize{#1}\relax #2\else\href{#1}{\color{black}#2}\fi}\par}
+      {\raggedright\normalsize\if\relax\detokenize{#1}\relax #2\else\href{#1}{\color{black}#2}\fi\par}
         & {\raggedleft\footnotesize\textbf{#4}\par} \\
     \end{tabular*}\par
     \vspace{2pt}
     {\footnotesize\color{authorgray}#3\par}
-    \overview{#5}
+    \points{#5}
   \end{minipage}\par
 }
 
-% \project{Name}{Dates}{Links}{Overview}
+% \project{Name}{Dates}{Subtitle}{bullets}
 \newcommand{\project}[4]{%
   \item
   \begin{minipage}[t]{\linewidth}
     \raggedright
-    \alignedRow{\textbf{#1}}{#2}
-    \vspace{2pt}
-    \textit{#3}\par
-    \overview{#4}
+    \alignedRow{#1}{#2}
+    \vspace{1.5pt}
+    {\small\textit{#3}\par}
+    \points{#4}
   \end{minipage}\par
 }
 
@@ -120,7 +121,7 @@
 \begin{document}
 
 \begin{center}
-  {\huge\textbf{耿华}} \\[5pt]
+  {\huge\textbf{耿华}} \\[4pt]
   邮箱：\href{mailto:huag@zju.edu.cn}{huag@zju.edu.cn} \ \textbar\ \
   电话：(+86) 138-1333-7890 \ \textbar\ \
   个人主页：\href{https://rorin.cc}{rorin.cc}
@@ -130,7 +131,7 @@
 \begin{itemize}[leftmargin=0pt, labelwidth=0pt, labelindent=0pt, labelsep=0pt, label={}, itemsep=4pt, topsep=1pt]
   \educationEntry{浙江大学\quad 硕士研究生}{2025.09 -- 至今}{
     \item\small 计算机科学与技术学院，计算机技术。
-    \item\small 导师：\href{https://cshen.github.io/}{沈春华}教授 \ \textbar\ \ 研究方向：多模态、高效推理、三维视觉。
+    \item\small 导师：\href{https://cshen.github.io/}{沈春华} \ \textbar\ \ 研究方向：三维视觉、视频生成、高效推理。
   }
   \educationEntry{浙江大学\quad 本科}{2021.09 -- 2025.06}{
     \item\small 计算机科学与技术（\textbf{图灵班}），竺可桢学院。
@@ -138,34 +139,69 @@
   }
 \end{itemize}
 
-\section{论文发表与投稿\hfill{\normalfont\footnotesize\color{authorgray}\eq\,共同第一作者 \quad \corr\,通讯作者}}
-\begin{entries}
+\section{论文发表与投稿\texorpdfstring{\hfill{\normalfont\footnotesize\color{authorgray}\eq\,共同第一作者 \quad \corr\,通讯作者}}{}}
 
-  \publication[https://arxiv.org/abs/2611.18549]
-    {JVT: Just Video Transformer Makes Pixel-Space Video Diffusion Simple}
-    {Jianjun Zhou\eq, \me\eq, Haoyu Guo\corr}
-    {在投}
-    {提出一个简洁的 DiT 式 Transformer，直接在像素空间做视频扩散，无需预训练自编码器、级联阶段或 U-Net 跳连，生成质量与潜空间扩散基线相当。像素空间的建模方式还支持相机条件下的 RGB 与视差联合生成，提升了相机跟随能力，并直接给出显式的场景几何。}
+\pubGroup{已发表论文}
+\begin{entries}
 
   \publication[https://arxiv.org/abs/2604.21713]
     {Unlocking the Power of Critical Factors for 3D Visual Geometry Estimation}
     {Guangkai Xu\eq, \me\eq, Huanyi Zheng, Songyi Yin, Yanlong Sun, Hao Chen, Chunhua Shen\corr}
     {CVPR 2026}
-    {系统分析前馈式视觉几何估计中的关键因素（数据规模、损失设计、对齐监督），并提出高分辨率增强模型 CARVE，引入深度、相机与点图之间的一致性损失，在点云重建、视频深度估计和相机位姿估计上取得领先结果。}
-
-  \publication[https://arxiv.org/abs/2609.32628]
-    {DraftAttention2: Fast Video Diffusion with Low-Resolution-Guided Mixed-Precision Attention}
-    {Rui Ding\eq, Haopeng Li\eq, W. Ma, Y. Zhou, Y. Li, X. Zhou, J. Cao, L. Li, \me, J. Gu, Jun Lin, Enze Xie, Xuan Shen\corr}
-    {在投}
-    {}
+    {
+      \item 提出 \textbf{CARVE}，引入深度--相机--点图\textbf{一致性损失}与基于帧内交叉注意力的\textbf{高分辨率融合}模块，相较直接高分辨率推理仅需 \textbf{0.3--0.4$\times$ 显存}、\textbf{0.5$\times$ TFLOPs}，并实现最高 \textbf{6$\times$ FPS 加速}。
+      \item \textbf{系统消融}前馈式多帧视觉几何估计中的关键因素，验证\textbf{数据多样性}带来的增益来源、\textbf{置信度加权}损失与\textbf{梯度损失}对性能的损害，以及序列与帧级预测结果联合对齐带来的增益。
+      \item 在点云重建、视频与单目深度估计、相机位姿与内参估计任务上取得领先排名，对比 VGGT、Pi3、MoGe v2 等更优。
+    }
 
   \publication[https://arxiv.org/abs/2606.03577]
     {Eliciting Complex Spatial Reasoning in MLLMs through Wide-Baseline Matching}
-    {Hao Zhong\eq, Muzhi Zhu\eq, Shenyan Zeng\eq, A. Li, C. Chen, \me, D. Shi, W. Ye, Tao Lin\corr, Hao Chen\corr, Chunhua Shen\corr}
+    {Hao Zhong\eq, Muzhi Zhu\eq, Shenyan Zeng\eq, Anzhou Li, Cong Chen, \me, Duochao Shi, Wentao Ye, Tao Lin\corr, Hao Chen\corr, Chunhua Shen\corr}
     {CVPR 2026}
-    {}
+    {
+      \item 提出基于 RGB-D 与 SfM 的自动化\textbf{视角配对管线}，多基线匹配评测基准 \textbf{ReasonMatch-Bench}。
+      \item 结合视角与对应点的动态对应强化学习（DCRL），通过可验证奖励\textbf{无需 CoT 监督}完成训练。
+      \item 将 8B 多模态大模型在 ReasonMatch-Bench 上的 F1 提升至 70.5\%，超越 GPT-5-mini（57.9\%）与 Gemini-2.5-Pro（42.8\%），并在 OmniSpatial（+5.27\%）与 MindCube（+3.51\%）等空间理解基准上取得零样本迁移提升。
+    }
 
 \end{entries}
+
+\vspace{5pt}
+\pubGroup{在投论文}
+\begin{entries}
+
+  \publication[https://arxiv.org/abs/2611.18549]
+    {JVT: Just Video Transformer Makes Pixel-Space Video Diffusion Simple}
+    {Jianjun Zhou\eq, \me\eq, Haoyu Guo\corr}
+    {arXiv 2026}
+    {
+      \item 提出简洁的\textbf{像素空间视频扩散}方法，无需预训练自编码器、级联阶段或 U-Net 跳连，并在 patch embedding、register token 与 register guidance 及 AdaLN 条件机制进行充分消融，平衡生成质量与计算开销。
+      \item 在类别条件 UCF-101 上取得 \textbf{129.2 FVD}（对比各论文报告 GLOBER 168.9 与 Latte 478.0），并在无条件 \mbox{FaceForensics}、\mbox{SkyTimelapse} 与 Taichi-HD 上取得 31.8 / 46.6 / 119.1 FVD，超越对比的 GAN、自回归及潜空间扩散基线。
+      \item 将像素对齐建模扩展至 RealEstate10K 相机条件下的 \textbf{RGB--视差联合生成}，RTA@5\textdegree{} 由 \textbf{72.4 提升至 79.5}，且无需额外重建模型即可输出显式 4D 点云。
+    }
+
+  \publication[https://arxiv.org/abs/2609.32628]
+    {DraftAttention2: Fast Video Diffusion with Low-Resolution-Guided Mixed-Precision Attention}
+    {Rui Ding\eq, Haopeng Li\eq, Weize Ma, Yufa Zhou, Yitong Li, Xiaoling Zhou, Jiashuo Cao, Liyang Li, \me, Jiuxiang Gu, Jun Lin, Enze Xie, Xuan Shen\corr}
+    {arXiv 2026}
+    {
+      \item 提出免训练的\textbf{稀疏混合精度注意力}框架，利用\textbf{低分辨率}池化草图注意力在理论误差界指导下稀疏与低精度计算，并优化融合算子。
+      \item 在 HunyuanVideo 与 MiniMax-H3 上实现最高 \textbf{2.38$\times$ 与 2.33$\times$} DiT 加速（4/8-bit 分配下最高 \textbf{2.51$\times$ / 2.60$\times$}），同等速度下生成质量优于 SpargeAttention 与 SageAttention3，在 4 步与 8 步少步扩散中优势尤为显著。
+    }
+
+\end{entries}
+
+% Slightly more relaxed vertical rhythm on Page 2 to match Page 1 top/bottom balance.
+\titlespacing{\section}{0pt}{18pt}{8.5pt}
+\setlist[itemize,1]{itemsep=4.2pt, topsep=3.4pt}
+\renewenvironment{entries}{\begin{itemize}[itemsep=11.5pt, topsep=3.8pt]}{\end{itemize}}
+\renewcommand{\points}[1]{%
+  \if\relax\detokenize{#1}\relax\else
+    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=3.4pt, topsep=3.6pt]
+      \small\justifying #1
+    \end{itemize}
+  \fi
+}
 
 \section{项目经历}
 \begin{entries}
@@ -174,28 +210,58 @@
     {面向相机控制与三维一致性的视频生成强化学习后训练}
     {2026.04 -- 2026.10}
     {横向合作项目}
-    {独立负责整套流程，以三维反馈对 RGB--几何联合视频生成模型 Gen3R 进行强化学习后训练。设计多分量奖励并采用 GDPO 式 advantage，用 Advantage Weighted Matching 替代 Flow-GRPO，在确定性 ODE 采样上训练，PSNR 最高提升 7\%，三维一致性有明显改善。}
+    {
+      \item 独立负责 RGB--几何联合视频生成模型 Gen3R 的\textbf{强化学习后训练}全流程；采用基于 50 步确定性 ODE 采样的 Advantage Weighted Matching（AWM）替代 Flow-GRPO，避免高噪声段 SDE 梯度信号弱及训测采样不一致。
+      \item 设计 5 分量三维与视觉奖励及 GDPO 式组内标准化 advantage：基于 Pi3X 的首帧锚定度量相机 ATE/RPE（消除 Sim(3) 对齐的反向轨迹歧义）、DA3$\to$3DGS 重渲染自一致性、首帧可见区域掩码 LPIPS 以及 HPSv3。
+      \item 在 Tanks\&Temples、RealEstate10K 与 DL3DV 外部基准上，单图 PSNR 由 \textbf{21.06 / 25.04 / 20.66 提升至 22.56 / 26.64 / 21.22\,dB}，Clean-FID 由 \textbf{12.09 / 6.60 / 13.74 降至 10.06 / 6.00 / 13.21}，多图 PSNR 全面超越原始模型，显著抑制物体几何漂移。
+    }
 
   \project
-    {GPU 与分布式训练优化}
+    {SPRay3R：基于显式空间记忆的增量式三维重建}
+    {2024.09 -- 2025.05}
+    {本科毕业设计}
+    {
+      \item 针对 Spann3R、CUT3R 等流式重建模型隐空间记忆不可解释、难编辑的问题，提出基于\textbf{显式度量点云}的工作记忆与长期\textbf{记忆架构}，依据相机参数检索相关几何并融合逐帧点图；设计增量式训练策略替代序列训练。
+      \item 在 ScanNet 与 7-Scenes 上法线一致性优于 MASt3R、Spann3R 与 CUT3R；增量训练将训练时间由 5.25\,h 缩短至 2.50\,h（2.1$\times$ 加速）并提升精度；引入 20\% 场景点先验后，NRGBD 重建精度与完整度误差分别降低 31\% 与 52\%。
+    }
+
+  \project
+    {GPU 算子与分布式训练优化}
     {2022.06 -- 2022.08}
-    {浙江大学超算队暑期实训}
-    {使用 tiling、shared memory 与 Tensor Core 实现卷积 CUDA kernel，性能排名 2/55。使用 DeepSpeed ZeRO、锁页内存、数据并行及超参数调优加速 GPT-2（124M）训练，训练到目标 loss 的端到端时间由 40 分钟降至 7 分钟。}
+    {浙江大学超算队}
+    {
+      \item 使用 tiling、shared memory 与 Tensor Core 实现自定义 CUDA 卷积算子（性能排名 \textbf{2/55}）。
+      \item 利用 DeepSpeed ZeRO、锁页内存、数据并行与超参数调优加速 GPT-2（124M）训练，收敛至目标 loss 的端到端时间由 40 分钟降至 7 分钟（\textbf{5.7$\times$} 加速）。
+    }
 
 \end{entries}
 
-\section{学生工作}
-\begin{bullets}
-  \row{\textbf{队员}，浙江大学超算队（ZJUSCT），参加 IndySCC 23 与 ASC24。}{2022.09 -- 2025.06}
-\end{bullets}
+\section{竞赛经历}
+\begin{entries}
+  \item
+  \begin{minipage}[t]{\linewidth}
+    \raggedright
+    \alignedRow{\textbf{浙江大学超算队（ZJUSCT）}}{2022.09 -- 2025.06}
+    \points{
+      \item \textbf{ASC24 世界大学生超级计算机竞赛}（一等奖、最高计算性能奖）：初赛负责油藏模拟 \textbf{OpenCAEPoro} 优化（全球第 3 晋级）；决赛在 3000W 功耗约束异构集群（HPL 达 \textbf{100.1\,TFLOPS}）下负责火星大气模式 \textbf{GoMars}（GMCORE 核心）的热点剖析、MPI 与 \texttt{real(16)} 精度调优，并探索 \textbf{CUDA Fortran} 移植。
+      \item \textbf{SC23 IndySCC 国际大学生超算竞赛}（总成绩第一名）：基于 Chameleon 云平台编写脚本从零自动化\textbf{部署多节点 Slurm/NFS 超算集群}并完成 HPL 与 OSU 通信评测；负责分子动力学 \textbf{GROMACS} 赛题，在 48 小时赛程内完成体系模拟、多核扩展性分析与 PP/PME 进程配比调优。
+    }
+  \end{minipage}\par
+\end{entries}
+
+\section{助教经历\texorpdfstring{\hfill{\normalfont\footnotesize\color{authorgray}浙江大学}}{}}
+\begin{itemize}[leftmargin=0pt, labelwidth=0pt, labelindent=0pt, labelsep=0pt, label={}, itemsep=4.2pt, topsep=3.4pt]
+  \item\small \hspace*{-0.45em}\textbf{《高级数据结构》}（2025 / 2026）、\textbf{《计算机视觉》}（2024）、\textbf{《优化基本理论与方法》}（2024）
+  \item\small \hspace*{-0.45em}\textbf{《计算机系统 III：操作系统内核设计》}（2024）、\textbf{《HPC 101 超算队暑期实训》}（2023 / 2024）
+\end{itemize}
 
 \section{荣誉奖项}
 \begin{bullets}
   \honor{浙江大学优秀毕业生}{2025}
   \honor{浙江大学竺可桢学院荣誉证书}{2025}
-  \honor{ASC24 世界大学生超级计算机竞赛一等奖及最高计算性能奖}{2024}
-  \honor{IndySCC 23 第一名}{2023}
-  \honor{浙江省政府奖学金（三次）}{2021 -- 2024}
+  \honor{ASC 世界大学生超级计算机竞赛一等奖及最高计算性能奖}{2024}
+  \honor{SC23 IndySCC 大学生超算竞赛第一名}{2023}
+  \honor{浙江省政府奖学金}{2021 -- 2024}
 \end{bullets}
 
 \end{document}

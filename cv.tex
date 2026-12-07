@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[vmargin=1.2cm, hmargin=1.0cm]{geometry}
+\usepackage[top=1.75cm, bottom=1.62cm, hmargin=1.50cm]{geometry}
 \usepackage{newtxtext,newtxmath}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -22,40 +22,36 @@
 
 % The widest right-hand label among your publications (venue or status).
 % Every paper title wraps at the same boundary, reserved by measuring it.
-\newcommand{\pubWidestMeta}{Under Review}
+\newcommand{\pubWidestMeta}{CVPR 2026}
 
 % ---------------------------------------------------------------------------
 % Layout
 % ---------------------------------------------------------------------------
 \titleformat{\section}{\Large\bfseries}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{12pt}{7pt}
+\titlespacing{\section}{0pt}{13.5pt}{6pt}
 
 \newcommand{\cvbullet}{\raisebox{0.35ex}{\rule{2.3pt}{2.3pt}}}
 \setlist[itemize]{leftmargin=18pt, labelindent=7.85pt, labelwidth=2.3pt,
   labelsep=7.85pt, align=left, label=\cvbullet, parsep=0pt, partopsep=0pt,
-  itemsep=1.8pt, topsep=3pt}
+  itemsep=3.2pt, topsep=2.8pt}
 
-% Bullet list for short items; entry list puts a 6pt gap between entries.
+% Bullet list for short items; entry list puts a gap between entries.
 \newenvironment{bullets}{\begin{itemize}}{\end{itemize}}
-\newenvironment{entries}{\begin{itemize}[itemsep=6pt, topsep=2pt]}{\end{itemize}}
+\newenvironment{entries}{\begin{itemize}[itemsep=7.2pt, topsep=2.5pt]}{\end{itemize}}
+
+\newcommand{\pubGroup}[1]{{\noindent\normalsize\textbf{#1}\par}\vspace{0.5pt}}
 
 % Left text (wraps) with right-aligned text on the same row.
 \newsavebox{\rightbox}
 \newcommand{\alignedRow}[2]{%
   \sbox{\rightbox}{#2}%
   \noindent
-  \begin{tabular*}{\linewidth}{@{}p{\dimexpr\linewidth-\wd\rightbox-1em\relax}@{\hspace{1em}}r@{}}
+  \begin{tabular*}{\linewidth}[t]{@{}p{\dimexpr\linewidth-\wd\rightbox-1em\relax}@{\hspace{1em}}r@{}}
     {\raggedright #1\par} & #2 \\
   \end{tabular*}\par
 }
 
-\definecolor{authorgray}{gray}{0.50}
-% Justified paragraph; prints nothing when left empty, so an entry can wait for its text.
-\newcommand{\overview}[1]{%
-  \if\relax\detokenize{#1}\relax\else
-    \vspace{3pt}{\small\justifying\noindent\textbf{Overview:}\space\ignorespaces#1\par}%
-  \fi
-}
+\definecolor{authorgray}{gray}{0.46}
 
 % ---------------------------------------------------------------------------
 % Entry commands
@@ -66,16 +62,16 @@
   \begin{bullets} #3 \end{bullets}
 }
 
-% \experienceEntry{Organization}{Dates}{Role}{Advisor / Location}
-\newcommand{\experienceEntry}[4]{%
-  \item
-  \begin{tabular*}{\linewidth}[t]{@{}p{0.74\linewidth}@{\extracolsep{\fill}}r@{}}
-    \textbf{#1} & #2 \\
-    \textit{#3} & \textit{#4} \\
-  \end{tabular*}
+% Justified sub-bullets for publications and projects; prints nothing when empty.
+\newcommand{\points}[1]{%
+  \if\relax\detokenize{#1}\relax\else
+    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=2.0pt, topsep=3pt]
+      \small\justifying #1
+    \end{itemize}
+  \fi
 }
 
-% \publication[optional URL for the title]{Title}{Authors}{Venue or status}{Overview}
+% \publication[optional URL for the title]{Title}{Authors}{Venue or status}{bullets}
 \newsavebox{\pubmetabox}
 \newcommand{\publication}[5][]{%
   \item
@@ -84,24 +80,24 @@
     \sbox{\pubmetabox}{\footnotesize\textbf{\pubWidestMeta}}%
     \noindent
     \begin{tabular*}{\linewidth}[t]{@{}p{\dimexpr\linewidth-\wd\pubmetabox-12pt\relax}@{\hspace{10pt}}p{\dimexpr\wd\pubmetabox+2pt\relax}@{}}
-      {\raggedright\textbf{\if\relax\detokenize{#1}\relax #2\else\href{#1}{\color{black}#2}\fi}\par}
+      {\raggedright\normalsize\if\relax\detokenize{#1}\relax #2\else\href{#1}{\color{black}#2}\fi\par}
         & {\raggedleft\footnotesize\textbf{#4}\par} \\
     \end{tabular*}\par
     \vspace{2pt}
     {\footnotesize\color{authorgray}#3\par}
-    \overview{#5}
+    \points{#5}
   \end{minipage}\par
 }
 
-% \project{Name}{Dates}{Links}{Overview}
+% \project{Name}{Dates}{Subtitle}{bullets}
 \newcommand{\project}[4]{%
   \item
   \begin{minipage}[t]{\linewidth}
     \raggedright
-    \alignedRow{\textbf{#1}}{#2}
-    \vspace{2pt}
-    \textit{#3}\par
-    \overview{#4}
+    \alignedRow{#1}{#2}
+    \vspace{1.5pt}
+    {\small\textit{#3}\par}
+    \points{#4}
   \end{minipage}\par
 }
 
@@ -117,7 +113,7 @@
 \begin{document}
 
 \begin{center}
-  {\huge\textbf{Hua Geng}} \\[5pt]
+  {\huge\textbf{Hua Geng}} \\[4pt]
   Email: \href{mailto:huag@zju.edu.cn}{huag@zju.edu.cn} \ \textbar\ \
   Phone: (+86) 138-1333-7890 \ \textbar\ \
   Homepage: \href{https://rorin.cc}{rorin.cc}
@@ -127,7 +123,7 @@
 \begin{itemize}[leftmargin=0pt, labelwidth=0pt, labelindent=0pt, labelsep=0pt, label={}, itemsep=4pt, topsep=1pt]
   \educationEntry{Zhejiang University}{2025.09 -- Present}{
     \item\small M.Eng. in Computer Technology, College of Computer Science and Technology.
-    \item\small Advisor: Prof. \href{https://cshen.github.io/}{Chunhua Shen} \ \textbar\ \ Research Interests: Multimodal, Efficient Inference, 3D Vision.
+    \item\small Advisor: Prof. \href{https://cshen.github.io/}{Chunhua Shen} \ \textbar\ \ Research Interests: 3D Vision, Video Generation, Efficient Inference.
   }
   \educationEntry{Zhejiang University}{2021.09 -- 2025.06}{
     \item\small B.Eng. in Computer Science and Technology (\textbf{Turing Honors Class}), Chu Kochen Honors College.
@@ -135,41 +131,69 @@
   }
 \end{itemize}
 
-% TODO: research internships / visits, if any.
-% \section{Research Experience}
-% \begin{itemize}[itemsep=0pt, topsep=2pt]
-%   \experienceEntry{Institution Name}{YYYY.MM -- YYYY.MM}{Role}{Advisor: Name}
-% \end{itemize}
+\section{Publications and Submissions\texorpdfstring{\hfill{\normalfont\footnotesize\color{authorgray}\eq\,Equal contribution \quad \corr\,Corresponding author}}{}}
 
-\section{Publications and Submissions\hfill{\normalfont\footnotesize\color{authorgray}\eq\,Equal contribution \quad \corr\,Corresponding author}}
+\pubGroup{Conference Publications}
 \begin{entries}
-
-  \publication[https://arxiv.org/abs/2611.18549]
-    {JVT: Just Video Transformer Makes Pixel-Space Video Diffusion Simple}
-    {Jianjun Zhou\eq, \me\eq, Haoyu Guo\corr}
-    {Under Review}
-    {Introduces a simple DiT-style Transformer for pixel-space video diffusion, without a pretrained autoencoder, cascaded stages or U-Net skip connections, achieving quality competitive with latent diffusion baselines. Its pixel-space formulation also enables joint camera-conditioned RGB-disparity generation, improving camera following and yielding explicit scene geometry.}
 
   \publication[https://arxiv.org/abs/2604.21713]
     {Unlocking the Power of Critical Factors for 3D Visual Geometry Estimation}
     {Guangkai Xu\eq, \me\eq, Huanyi Zheng, Songyi Yin, Yanlong Sun, Hao Chen, Chunhua Shen\corr}
     {CVPR 2026}
-    {Systematically studies the critical factors in feed-forward visual geometry estimation (data scaling, loss design, alignment supervision) and introduces CARVE, a resolution-enhanced model with a depth-camera-point-map consistency loss, achieving strong results on point cloud reconstruction, video depth and camera pose estimation.}
+    {
+      \item Proposes \textbf{CARVE}, combining a depth--camera--point-map \textbf{consistency loss} with a frame-wise cross-attention \textbf{high-resolution fusion} module, requiring only \textbf{0.3--0.4$\times$ GPU memory}, \textbf{0.5$\times$ TFLOPs}, and delivering up to \textbf{6$\times$ higher FPS} than naive high-resolution inference.
+      \item \textbf{Systematically ablates} critical factors in feed-forward multi-frame visual geometry estimation, revealing sources of gains from \textbf{data diversity}, degradation caused by \textbf{confidence-aware} and \textbf{gradient losses}, and improvements from joint per-sequence and per-frame alignment.
+      \item Achieves top rankings across point cloud reconstruction, video and monocular depth estimation, and camera pose and intrinsic estimation, outperforming VGGT, Pi3, MoGe v2, and other baselines.
+    }
 
-  \publication[https://arxiv.org/abs/2609.32628]
-    {DraftAttention2: Fast Video Diffusion with Low-Resolution-Guided Mixed-Precision Attention}
-    {Rui Ding\eq, Haopeng Li\eq, W. Ma, Y. Zhou, Y. Li, X. Zhou, Jiashuo Cao, Liyang Li, \me, Jiuxiang Gu, Jun Lin, Enze Xie, Xuan Shen\corr}
-    {Under Review}
-    {}
-
-  % TODO: overview of your contribution to ReasonMatch.
   \publication[https://arxiv.org/abs/2606.03577]
     {Eliciting Complex Spatial Reasoning in MLLMs through Wide-Baseline Matching}
     {Hao Zhong\eq, Muzhi Zhu\eq, Shenyan Zeng\eq, Anzhou Li, Cong Chen, \me, Duochao Shi, Wentao Ye, Tao Lin\corr, Hao Chen\corr, Chunhua Shen\corr}
     {CVPR 2026}
-    {}
+    {
+      \item Introduces an automated RGB-D/SfM \textbf{view-pair mining pipeline} and \textbf{ReasonMatch-Bench} for wide-baseline matching.
+      \item Proposes Dynamic Correspondence RL (DCRL) with viewpoint and correspondence curricula using verifiable rewards \textbf{without CoT supervision}.
+      \item Improves an 8B MLLM to 70.5\% F1 on ReasonMatch-Bench, surpassing GPT-5-mini (57.9\%) and Gemini-2.5-Pro (42.8\%), with zero-shot transfer gains on spatial benchmarks including OmniSpatial (+5.27\%) and MindCube (+3.51\%).
+    }
 
 \end{entries}
+
+\vspace{4pt}
+\pubGroup{Manuscripts Under Review}
+\begin{entries}
+
+  \publication[https://arxiv.org/abs/2611.18549]
+    {JVT: Just Video Transformer Makes Pixel-Space Video Diffusion Simple}
+    {Jianjun Zhou\eq, \me\eq, Haoyu Guo\corr}
+    {arXiv 2026}
+    {
+      \item Introduces a simple \textbf{pixel-space video diffusion} approach without a pretrained autoencoder, cascaded stages, or U-Net skip connections, with systematic ablations on patch embeddings, register tokens with register guidance, and AdaLN conditioning to balance quality and compute.
+      \item Achieves \textbf{129.2 FVD} on class-conditioned UCF-101 (vs.\ reported 168.9 for GLOBER and 478.0 for Latte) and 31.8 / 46.6 / 119.1 on unconditional FaceForensics, SkyTimelapse, and Taichi-HD, outperforming compared GAN, autoregressive, and latent diffusion baselines.
+      \item Extends pixel-aligned modeling to camera-conditioned \textbf{joint RGB--disparity generation} on RealEstate10K, raising RTA@5\textdegree{} from \textbf{72.4 to 79.5} and producing explicit 4D point clouds without an extra reconstruction model.
+    }
+
+  \publication[https://arxiv.org/abs/2609.32628]
+    {DraftAttention2: Fast Video Diffusion with Low-Resolution-Guided Mixed-Precision Attention}
+    {Rui Ding\eq, Haopeng Li\eq, Weize Ma, Yufa Zhou, Yitong Li, Xiaoling Zhou, Jiashuo Cao, Liyang Li, \me, Jiuxiang Gu, Jun Lin, Enze Xie, Xuan Shen\corr}
+    {arXiv 2026}
+    {
+      \item Proposes a training-free \textbf{sparse mixed-precision attention} framework using \textbf{low-resolution} pooled draft attention maps to guide sparsity and low-bit computation under a theoretical error bound, with an optimized fused kernel.
+      \item Delivers up to \textbf{2.38$\times$ / 2.33$\times$} DiT speedups on HunyuanVideo and MiniMax-H3 (\textbf{2.51$\times$ / 2.60$\times$} with 4/8-bit), outperforming SpargeAttention and SageAttention3 at matched speed, especially on 4- and 8-step diffusion.
+    }
+
+\end{entries}
+
+% Slightly more relaxed vertical rhythm on Page 2 to match Page 1 top/bottom balance.
+\titlespacing{\section}{0pt}{17pt}{8pt}
+\setlist[itemize,1]{itemsep=4.0pt, topsep=3.4pt}
+\renewenvironment{entries}{\begin{itemize}[itemsep=10.5pt, topsep=3.5pt]}{\end{itemize}}
+\renewcommand{\points}[1]{%
+  \if\relax\detokenize{#1}\relax\else
+    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=2.8pt, topsep=3.4pt]
+      \small\justifying #1
+    \end{itemize}
+  \fi
+}
 
 \section{Selected Projects}
 \begin{entries}
@@ -178,28 +202,58 @@
     {RL Post-Training for Camera-Controlled 3D-Consistent Video Generation}
     {2026.04 -- 2026.10}
     {Industry Collaboration}
-    {Led the full pipeline for post-training Gen3R, a joint RGB-geometry video generator, with 3D feedback. Designed a multi-component reward with GDPO-style advantages, and replaced Flow-GRPO with Advantage Weighted Matching on deterministic ODE rollouts, improving PSNR by up to 7\% with visibly better 3D consistency.}
+    {
+      \item Led the full \textbf{RL post-training} pipeline for Gen3R, a joint RGB--geometry video generator; replaced Flow-GRPO with Advantage Weighted Matching (AWM) on 50-step deterministic ODE rollouts to avoid weak high-noise SDE gradients and train--eval sampling mismatch.
+      \item Designed a 5-component 3D and visual reward with GDPO-style group-normalized advantages: first-frame-anchored metric camera ATE/RPE (via Pi3X, avoiding Sim(3) trajectory-reversal ambiguity), DA3$\to$3DGS re-rendering self-consistency, first-frame visibility-masked LPIPS, and HPSv3.
+      \item On external benchmarks (Tanks\&Temples, RealEstate10K, and DL3DV), raised single-view PSNR from \textbf{21.06 / 25.04 / 20.66 to 22.56 / 26.64 / 21.22\,dB}, lowered Clean-FID from \textbf{12.09 / 6.60 / 13.74 to 10.06 / 6.00 / 13.21}, and outperformed the base model in multi-view PSNR across all datasets while suppressing object geometry drift.
+    }
 
   \project
-    {GPU and Distributed Training Optimization}
+    {SPRay3R: Incremental 3D Reconstruction with Explicit Spatial Memory}
+    {2024.09 -- 2025.05}
+    {Undergraduate Thesis}
+    {
+      \item Replaced uninterpretable latent scene states in streaming 3D reconstruction (Spann3R, CUT3R) with an \textbf{explicit metric point-cloud} working and long-term \textbf{memory architecture}, retrieving view-relevant geometry via camera parameters and fusing per-frame point maps; designed an incremental training strategy replacing sequential training.
+      \item Achieved the best normal consistency on ScanNet and 7-Scenes among MASt3R, Spann3R, and CUT3R; cut training time from 5.25\,h to 2.50\,h (2.1$\times$ speedup) while improving accuracy; with 20\% of scene points as a prior, reduced NRGBD accuracy and completeness errors by 31\% and 52\%.
+    }
+
+  \project
+    {GPU Kernel and Distributed Training Optimization}
     {2022.06 -- 2022.08}
-    {ZJUSCT Summer Training Program}
-    {Implemented a convolution CUDA kernel with tiling, shared memory and Tensor Cores, ranking 2/55 in the program. Optimized GPT-2 (124M) training with DeepSpeed ZeRO, pinned memory, data parallelism and hyperparameter tuning, cutting the end-to-end time to a target loss from 40 to 7 minutes.}
+    {ZJU Supercomputing Team (ZJUSCT)}
+    {
+      \item Implemented a custom CUDA convolution kernel using tiling, shared memory, and Tensor Cores (ranked \textbf{2/55}).
+      \item Accelerated GPT-2 (124M) training via DeepSpeed ZeRO, pinned memory, data parallelism, and hyperparameter tuning, reducing end-to-end time-to-target-loss from 40 to 7 minutes (\textbf{5.7$\times$} speedup).
+    }
 
 \end{entries}
 
-\section{Student Activities}
-\begin{bullets}
-  \row{\textbf{Team Member}, ZJU Supercomputing Team (ZJUSCT); competed in IndySCC 23 and ASC24.}{2022.09 -- 2025.06}
-\end{bullets}
+\section{Competition Experience}
+\begin{entries}
+  \item
+  \begin{minipage}[t]{\linewidth}
+    \raggedright
+    \alignedRow{\textbf{ZJU Supercomputing Team (ZJUSCT)}}{2022.09 -- 2025.06}
+    \points{
+      \item \textbf{ASC24 Student Supercomputer Challenge} (First Prize \& Highest Computing Performance): Optimized reservoir simulator \textbf{OpenCAEPoro} in the preliminary round (3rd globally); in the 3000W power-capped finals (\textbf{100.1\,TFLOPS} HPL), profiled and tuned Martian atmospheric model \textbf{GoMars} (GMCORE dynamical core) across MPI scaling and \texttt{real(16)} precision bottlenecks, and explored \textbf{CUDA Fortran} GPU porting.
+      \item \textbf{SC23 IndySCC} (First Place Overall): Automated \textbf{multi-node Slurm/NFS cluster provisioning} from scratch on Chameleon Cloud with HPL and OSU interconnect benchmarking; led the \textbf{GROMACS} molecular dynamics track under a 48-hour limit, tuning multi-core scaling and PP/PME rank allocation.
+    }
+  \end{minipage}\par
+\end{entries}
+
+\section{Teaching Assistant\texorpdfstring{\hfill{\normalfont\footnotesize\color{authorgray}Zhejiang University}}{}}
+\begin{itemize}[leftmargin=0pt, labelwidth=0pt, labelindent=0pt, labelsep=0pt, label={}, itemsep=4.0pt, topsep=3.4pt]
+  \item\small \textbf{Advanced Data Structures} (2025 / 2026), \textbf{Computer Vision} (2024), \textbf{Optimization Theory and Methods} (2024)
+  \item\small \textbf{Computer Systems III: OS Kernel Design} (2024), \textbf{HPC 101: ZJUSCT Summer Training} (2023 / 2024)
+\end{itemize}
 
 \section{Honors and Awards}
 \begin{bullets}
   \honor{Outstanding Graduate of Zhejiang University}{2025}
   \honor{Certificate of Chu Kochen Honors Program, Zhejiang University}{2025}
-  \honor{First Prize \& Highest Computing Performance Award, ASC Student Supercomputer Challenge 2024 (ASC24)}{2024}
-  \honor{1st Place, IndySCC 2023 @ SC23}{2023}
-  \honor{Zhejiang Provincial Government Scholarship (three times)}{2021 -- 2024}
+  \honor{First Prize \& Highest Computing Performance Award, ASC Student Supercomputer Challenge}{2024}
+  \honor{First Place, SC23 IndySCC}{2023}
+  \honor{Zhejiang Provincial Government Scholarship}{2021 -- 2024}
 \end{bullets}
 
 \end{document}
