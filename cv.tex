@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[top=1.75cm, bottom=1.62cm, hmargin=1.50cm]{geometry}
+\usepackage[top=1.62cm, bottom=1.50cm, hmargin=1.50cm]{geometry}
 \usepackage{newtxtext,newtxmath}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -28,7 +28,7 @@
 % Layout
 % ---------------------------------------------------------------------------
 \titleformat{\section}{\Large\bfseries}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{13.5pt}{6pt}
+\titlespacing{\section}{0pt}{12.5pt}{5.5pt}
 
 \newcommand{\cvbullet}{\raisebox{0.35ex}{\rule{2.3pt}{2.3pt}}}
 \setlist[itemize]{leftmargin=18pt, labelindent=7.85pt, labelwidth=2.3pt,
@@ -37,7 +37,7 @@
 
 % Bullet list for short items; entry list puts a gap between entries.
 \newenvironment{bullets}{\begin{itemize}}{\end{itemize}}
-\newenvironment{entries}{\begin{itemize}[itemsep=7.2pt, topsep=2.5pt]}{\end{itemize}}
+\newenvironment{entries}{\begin{itemize}[itemsep=6.4pt, topsep=2.5pt]}{\end{itemize}}
 
 \newcommand{\pubGroup}[1]{{\noindent\normalsize\textbf{#1}\par}\vspace{0.5pt}}
 
@@ -65,7 +65,7 @@
 % Justified sub-bullets for publications and projects; prints nothing when empty.
 \newcommand{\points}[1]{%
   \if\relax\detokenize{#1}\relax\else
-    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=2.0pt, topsep=3pt]
+    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=1.6pt, topsep=2.6pt]
       \small\justifying #1
     \end{itemize}
   \fi
@@ -123,7 +123,8 @@
 \begin{itemize}[leftmargin=0pt, labelwidth=0pt, labelindent=0pt, labelsep=0pt, label={}, itemsep=4pt, topsep=1pt]
   \educationEntry{Zhejiang University}{2025.09 -- Present}{
     \item\small M.Eng. in Computer Technology, College of Computer Science and Technology.
-    \item\small Advisor: Prof. \href{https://cshen.github.io/}{Chunhua Shen} \ \textbar\ \ Research Interests: 3D Vision, Video Generation, Efficient Inference.
+    \item\small Advisor: Prof. \href{https://cshen.github.io/}{Chunhua Shen}.
+    \item\small Research Interests: Video Generation, Multimodal Understanding, Efficient Inference.
   }
   \educationEntry{Zhejiang University}{2021.09 -- 2025.06}{
     \item\small B.Eng. in Computer Science and Technology (\textbf{Turing Honors Class}), Chu Kochen Honors College.
@@ -184,12 +185,12 @@
 \end{entries}
 
 % Slightly more relaxed vertical rhythm on Page 2 to match Page 1 top/bottom balance.
-\titlespacing{\section}{0pt}{17pt}{8pt}
+\titlespacing{\section}{0pt}{16.5pt}{7.5pt}
 \setlist[itemize,1]{itemsep=4.0pt, topsep=3.4pt}
-\renewenvironment{entries}{\begin{itemize}[itemsep=10.5pt, topsep=3.5pt]}{\end{itemize}}
+\renewenvironment{entries}{\begin{itemize}[itemsep=10pt, topsep=3.5pt]}{\end{itemize}}
 \renewcommand{\points}[1]{%
   \if\relax\detokenize{#1}\relax\else
-    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=2.8pt, topsep=3.4pt]
+    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=2.5pt, topsep=3.2pt]
       \small\justifying #1
     \end{itemize}
   \fi
@@ -254,6 +255,7 @@
   \honor{First Prize \& Highest Computing Performance Award, ASC Student Supercomputer Challenge}{2024}
   \honor{First Place, SC23 IndySCC}{2023}
   \honor{Zhejiang Provincial Government Scholarship}{2021 -- 2024}
+  \honor{Second-Class Scholarship of Zhejiang University}{2021 -- 2024}
 \end{bullets}
 
 \end{document}
