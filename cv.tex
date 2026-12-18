@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[top=1.62cm, bottom=1.50cm, hmargin=1.50cm]{geometry}
+\usepackage[top=1.55cm, bottom=1.42cm, hmargin=1.50cm]{geometry}
 \usepackage{newtxtext,newtxmath}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -9,7 +9,7 @@
 \usepackage{ragged2e}
 \usepackage{hyperref}
 
-\linespread{1.08}
+\linespread{1.05}
 \pagestyle{empty}
 
 \hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue}
@@ -28,16 +28,16 @@
 % Layout
 % ---------------------------------------------------------------------------
 \titleformat{\section}{\Large\bfseries}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{12.5pt}{5.5pt}
+\titlespacing{\section}{0pt}{14.5pt}{6.5pt}
 
 \newcommand{\cvbullet}{\raisebox{0.35ex}{\rule{2.3pt}{2.3pt}}}
 \setlist[itemize]{leftmargin=18pt, labelindent=7.85pt, labelwidth=2.3pt,
   labelsep=7.85pt, align=left, label=\cvbullet, parsep=0pt, partopsep=0pt,
-  itemsep=3.2pt, topsep=2.8pt}
+  itemsep=3.6pt, topsep=3.0pt}
 
 % Bullet list for short items; entry list puts a gap between entries.
 \newenvironment{bullets}{\begin{itemize}}{\end{itemize}}
-\newenvironment{entries}{\begin{itemize}[itemsep=6.4pt, topsep=2.5pt]}{\end{itemize}}
+\newenvironment{entries}{\begin{itemize}[itemsep=8.4pt, topsep=3.0pt]}{\end{itemize}}
 
 \newcommand{\pubGroup}[1]{{\noindent\normalsize\textbf{#1}\par}\vspace{0.5pt}}
 
@@ -65,7 +65,7 @@
 % Justified sub-bullets for publications and projects; prints nothing when empty.
 \newcommand{\points}[1]{%
   \if\relax\detokenize{#1}\relax\else
-    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=1.6pt, topsep=2.6pt]
+    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=2.4pt, topsep=3.0pt]
       \small\justifying #1
     \end{itemize}
   \fi
@@ -147,6 +147,16 @@
       \item Achieves top rankings across point cloud reconstruction, video and monocular depth estimation, and camera pose and intrinsic estimation, outperforming VGGT, Pi3, MoGe v2, and other baselines.
     }
 
+  \publication[https://arxiv.org/abs/2611.18549]
+    {JVT: Just Video Transformer Makes Pixel-Space Video Diffusion Simple}
+    {Jianjun Zhou\eq, \me\eq, Haoyu Guo\corr}
+    {ICLR 2027}
+    {
+      \item Introduces a simple \textbf{pixel-space video diffusion} approach without a pretrained autoencoder, cascaded stages, or U-Net skip connections, with systematic ablations on patch embeddings, register tokens with register guidance, and AdaLN conditioning to balance quality and compute.
+      \item Achieves \textbf{129.2 FVD} on class-conditioned UCF-101 (vs.\ reported 168.9 for GLOBER and 478.0 for Latte) and 31.8 / 46.6 / 119.1 on unconditional FaceForensics, SkyTimelapse, and Taichi-HD, outperforming compared GAN, autoregressive, and latent diffusion baselines.
+      \item Extends pixel-aligned modeling to camera-conditioned \textbf{joint RGB--disparity generation} on RealEstate10K, raising RTA@5\textdegree{} from \textbf{72.4 to 79.5} and producing explicit 4D point clouds without an extra reconstruction model.
+    }
+
   \publication[https://arxiv.org/abs/2606.03577]
     {Eliciting Complex Spatial Reasoning in MLLMs through Wide-Baseline Matching}
     {Hao Zhong\eq, Muzhi Zhu\eq, Shenyan Zeng\eq, Anzhou Li, Cong Chen, \me, Duochao Shi, Wentao Ye, Tao Lin\corr, Hao Chen\corr, Chunhua Shen\corr}
@@ -163,16 +173,6 @@
 \pubGroup{Manuscripts Under Review}
 \begin{entries}
 
-  \publication[https://arxiv.org/abs/2611.18549]
-    {JVT: Just Video Transformer Makes Pixel-Space Video Diffusion Simple}
-    {Jianjun Zhou\eq, \me\eq, Haoyu Guo\corr}
-    {arXiv 2026}
-    {
-      \item Introduces a simple \textbf{pixel-space video diffusion} approach without a pretrained autoencoder, cascaded stages, or U-Net skip connections, with systematic ablations on patch embeddings, register tokens with register guidance, and AdaLN conditioning to balance quality and compute.
-      \item Achieves \textbf{129.2 FVD} on class-conditioned UCF-101 (vs.\ reported 168.9 for GLOBER and 478.0 for Latte) and 31.8 / 46.6 / 119.1 on unconditional FaceForensics, SkyTimelapse, and Taichi-HD, outperforming compared GAN, autoregressive, and latent diffusion baselines.
-      \item Extends pixel-aligned modeling to camera-conditioned \textbf{joint RGB--disparity generation} on RealEstate10K, raising RTA@5\textdegree{} from \textbf{72.4 to 79.5} and producing explicit 4D point clouds without an extra reconstruction model.
-    }
-
   \publication[https://arxiv.org/abs/2609.32628]
     {DraftAttention2: Fast Video Diffusion with Low-Resolution-Guided Mixed-Precision Attention}
     {Rui Ding\eq, Haopeng Li\eq, Weize Ma, Yufa Zhou, Yitong Li, Xiaoling Zhou, Jiashuo Cao, Liyang Li, \me, Jiuxiang Gu, Jun Lin, Enze Xie, Xuan Shen\corr}
@@ -182,15 +182,25 @@
       \item Delivers up to \textbf{2.38$\times$ / 2.33$\times$} DiT speedups on HunyuanVideo and MiniMax-H3 (\textbf{2.51$\times$ / 2.60$\times$} with 4/8-bit), outperforming SpargeAttention and SageAttention3 at matched speed, especially on 4- and 8-step diffusion.
     }
 
+  \publication[https://arxiv.org/abs/2612.22951]
+    {Just-in-Time Worlds: An Agentic World Model That Grows Where You Go}
+    {Canyu Zhao\eq, Xunzhi Xiang\eq, Zhu Yu\eq, Wenbo Hu, Kunhao Liu, Hao Chen, Mingyu Liu, Weijie Wang, \me, Duochao Shi, Liyang Li, Ying Shan, Chunhua Shen}
+    {arXiv 2026}
+    {
+      \item Proposes \textbf{JiT-World}, an agentic world model coupling \textbf{coding agents} with a streaming video model to unify just-in-time world construction, persistent user and NPC interaction, and out-of-sight dynamics in one explorable world.
+      \item Designs \textbf{3D/2D boxes} as the construction interface, learnable from in-the-wild videos \textbf{without 3D annotations}; versus coarse meshes, cuts per-chunk output tokens from 2,235 to \textbf{108} ($-$95\%) and latency from 14.09\,s to \textbf{1.52\,s} ($-$89\%).
+      \item Outperforms five video-generation baselines on 30 scenes in box IoU (\textbf{0.691} vs.\ 0.512, \textbf{+35\%}) and GPT-rated action completion and visual quality (\textbf{3.80 / 3.53} vs.\ 3.60 / 3.33).
+    }
+
 \end{entries}
 
-% Slightly more relaxed vertical rhythm on Page 2 to match Page 1 top/bottom balance.
-\titlespacing{\section}{0pt}{16.5pt}{7.5pt}
-\setlist[itemize,1]{itemsep=4.0pt, topsep=3.4pt}
-\renewenvironment{entries}{\begin{itemize}[itemsep=10pt, topsep=3.5pt]}{\end{itemize}}
+% Tighter vertical rhythm on Page 2, which also carries the last paper.
+\titlespacing{\section}{0pt}{11.5pt}{5pt}
+\setlist[itemize,1]{itemsep=2.9pt, topsep=2.5pt}
+\renewenvironment{entries}{\begin{itemize}[itemsep=5.2pt, topsep=2.3pt]}{\end{itemize}}
 \renewcommand{\points}[1]{%
   \if\relax\detokenize{#1}\relax\else
-    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=2.5pt, topsep=3.2pt]
+    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=1.4pt, topsep=2.4pt]
       \small\justifying #1
     \end{itemize}
   \fi
@@ -241,12 +251,6 @@
     }
   \end{minipage}\par
 \end{entries}
-
-\section{Teaching Assistant\texorpdfstring{\hfill{\normalfont\footnotesize\color{authorgray}Zhejiang University}}{}}
-\begin{itemize}[leftmargin=0pt, labelwidth=0pt, labelindent=0pt, labelsep=0pt, label={}, itemsep=4.0pt, topsep=3.4pt]
-  \item\small \textbf{Advanced Data Structures} (2025 / 2026), \textbf{Computer Vision} (2024), \textbf{Optimization Theory and Methods} (2024)
-  \item\small \textbf{Computer Systems III: OS Kernel Design} (2024), \textbf{HPC 101: ZJUSCT Summer Training} (2023 / 2024)
-\end{itemize}
 
 \section{Honors and Awards}
 \begin{bullets}

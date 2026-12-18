@@ -9,7 +9,7 @@
 ]
 \setmainfont{Times New Roman}
 
-\usepackage[top=1.90cm, bottom=1.65cm, hmargin=1.65cm]{geometry}
+\usepackage[top=1.65cm, bottom=1.50cm, hmargin=1.65cm]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{xcolor}
@@ -17,7 +17,7 @@
 \usepackage{ragged2e}
 \usepackage{hyperref}
 
-\linespread{1.14}
+\linespread{1.12}
 \pagestyle{empty}
 
 \hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue}
@@ -36,16 +36,16 @@
 % Layout
 % ---------------------------------------------------------------------------
 \titleformat{\section}{\Large\bfseries}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{14pt}{6.5pt}
+\titlespacing{\section}{0pt}{16.5pt}{7.5pt}
 
 \newcommand{\cvbullet}{\raisebox{0.35ex}{\rule{2.3pt}{2.3pt}}}
 \setlist[itemize]{leftmargin=18pt, labelindent=7.85pt, labelwidth=2.3pt,
   labelsep=7.85pt, align=left, label=\cvbullet, parsep=0pt, partopsep=0pt,
-  itemsep=3.0pt, topsep=2.8pt}
+  itemsep=3.6pt, topsep=3.2pt}
 
 % Bullet list for short items; entry list puts a gap between entries.
 \newenvironment{bullets}{\begin{itemize}}{\end{itemize}}
-\newenvironment{entries}{\begin{itemize}[itemsep=8.0pt, topsep=2.5pt]}{\end{itemize}}
+\newenvironment{entries}{\begin{itemize}[itemsep=11pt, topsep=3.4pt]}{\end{itemize}}
 
 \newcommand{\pubGroup}[1]{{\noindent\normalsize\textbf{#1}\par}\vspace{0.5pt}}
 
@@ -73,7 +73,7 @@
 % Justified sub-bullets for publications and projects; prints nothing when empty.
 \newcommand{\points}[1]{%
   \if\relax\detokenize{#1}\relax\else
-    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=2.5pt, topsep=3.2pt]
+    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=3.0pt, topsep=3.4pt]
       \small\justifying #1
     \end{itemize}
   \fi
@@ -154,6 +154,16 @@
       \item 在点云重建、视频与单目深度估计、相机位姿与内参估计任务上取得领先排名，对比 VGGT、Pi3、MoGe v2 等更优。
     }
 
+  \publication[https://arxiv.org/abs/2611.18549]
+    {JVT: Just Video Transformer Makes Pixel-Space Video Diffusion Simple}
+    {Jianjun Zhou\eq, \me\eq, Haoyu Guo\corr}
+    {ICLR 2027}
+    {
+      \item 提出简洁的\textbf{像素空间视频扩散}方法，无需预训练自编码器、级联阶段或 U-Net 跳连，并在 patch embedding、register token 与 register guidance 及 AdaLN 条件机制进行充分消融，平衡生成质量与计算开销。
+      \item 在类别条件 UCF-101 上取得 \textbf{129.2 FVD}（对比各论文报告 GLOBER 168.9 与 Latte 478.0），并在无条件 \mbox{FaceForensics}、\mbox{SkyTimelapse} 与 Taichi-HD 上取得 31.8 / 46.6 / 119.1 FVD，超越对比的 GAN、自回归及潜空间扩散基线。
+      \item 将像素对齐建模扩展至 RealEstate10K 相机条件下的 \textbf{RGB--视差联合生成}，RTA@5\textdegree{} 由 \textbf{72.4 提升至 79.5}，且无需额外重建模型即可输出显式 4D 点云。
+    }
+
   \publication[https://arxiv.org/abs/2606.03577]
     {Eliciting Complex Spatial Reasoning in MLLMs through Wide-Baseline Matching}
     {Hao Zhong\eq, Muzhi Zhu\eq, Shenyan Zeng\eq, Anzhou Li, Cong Chen, \me, Duochao Shi, Wentao Ye, Tao Lin\corr, Hao Chen\corr, Chunhua Shen\corr}
@@ -170,16 +180,6 @@
 \pubGroup{在投论文}
 \begin{entries}
 
-  \publication[https://arxiv.org/abs/2611.18549]
-    {JVT: Just Video Transformer Makes Pixel-Space Video Diffusion Simple}
-    {Jianjun Zhou\eq, \me\eq, Haoyu Guo\corr}
-    {arXiv 2026}
-    {
-      \item 提出简洁的\textbf{像素空间视频扩散}方法，无需预训练自编码器、级联阶段或 U-Net 跳连，并在 patch embedding、register token 与 register guidance 及 AdaLN 条件机制进行充分消融，平衡生成质量与计算开销。
-      \item 在类别条件 UCF-101 上取得 \textbf{129.2 FVD}（对比各论文报告 GLOBER 168.9 与 Latte 478.0），并在无条件 \mbox{FaceForensics}、\mbox{SkyTimelapse} 与 Taichi-HD 上取得 31.8 / 46.6 / 119.1 FVD，超越对比的 GAN、自回归及潜空间扩散基线。
-      \item 将像素对齐建模扩展至 RealEstate10K 相机条件下的 \textbf{RGB--视差联合生成}，RTA@5\textdegree{} 由 \textbf{72.4 提升至 79.5}，且无需额外重建模型即可输出显式 4D 点云。
-    }
-
   \publication[https://arxiv.org/abs/2609.32628]
     {DraftAttention2: Fast Video Diffusion with Low-Resolution-Guided Mixed-Precision Attention}
     {Rui Ding\eq, Haopeng Li\eq, Weize Ma, Yufa Zhou, Yitong Li, Xiaoling Zhou, Jiashuo Cao, Liyang Li, \me, Jiuxiang Gu, Jun Lin, Enze Xie, Xuan Shen\corr}
@@ -189,15 +189,25 @@
       \item 在 HunyuanVideo 与 MiniMax-H3 上实现最高 \textbf{2.38$\times$ 与 2.33$\times$} DiT 加速（4/8-bit 分配下最高 \textbf{2.51$\times$ / 2.60$\times$}），同等速度下生成质量优于 SpargeAttention 与 SageAttention3，在 4 步与 8 步少步扩散中优势尤为显著。
     }
 
+  \publication[https://arxiv.org/abs/2612.22951]
+    {Just-in-Time Worlds: An Agentic World Model That Grows Where You Go}
+    {Canyu Zhao\eq, Xunzhi Xiang\eq, Zhu Yu\eq, Wenbo Hu, Kunhao Liu, Hao Chen, Mingyu Liu, Weijie Wang, \me, Duochao Shi, Liyang Li, Ying Shan, Chunhua Shen}
+    {arXiv 2026}
+    {
+      \item 提出结合\textbf{编程智能体}的世界模型 \textbf{JiT-World}，将即时世界构建、用户与 NPC 交互及视野外动态统一到同一个可持续探索的世界中。
+      \item 设计 \textbf{3D/2D 框}作为即时构建的载体，可从真实视频跟踪学习、\textbf{无需 3D 标注}；相较粗糙网格，单区块输出 token 由 2,235 降至 \textbf{108}（$-$95\%），构建耗时由 14.09\,s 降至 \textbf{1.52\,s}（$-$89\%）。
+      \item 在 30 个场景上领先 5 个视频生成基线：框 IoU 达 \textbf{0.691}（基线最优 0.512，\textbf{+35\%}），GPT 评测的动作完成度与视觉质量达 \textbf{3.80 / 3.53}（基线最优 3.60 / 3.33）。
+    }
+
 \end{entries}
 
-% Slightly more relaxed vertical rhythm on Page 2 to match Page 1 top/bottom balance.
-\titlespacing{\section}{0pt}{16.5pt}{8pt}
-\setlist[itemize,1]{itemsep=4.2pt, topsep=3.4pt}
-\renewenvironment{entries}{\begin{itemize}[itemsep=10.5pt, topsep=3.8pt]}{\end{itemize}}
+% Tighter vertical rhythm on Page 2, which also carries the last paper.
+\titlespacing{\section}{0pt}{12pt}{5.5pt}
+\setlist[itemize,1]{itemsep=2.8pt, topsep=2.5pt}
+\renewenvironment{entries}{\begin{itemize}[itemsep=6pt, topsep=2.3pt]}{\end{itemize}}
 \renewcommand{\points}[1]{%
   \if\relax\detokenize{#1}\relax\else
-    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=3.0pt, topsep=3.4pt]
+    \begin{itemize}[leftmargin=12pt, labelindent=2pt, labelsep=6pt, itemsep=2.0pt, topsep=2.8pt]
       \small\justifying #1
     \end{itemize}
   \fi
@@ -248,12 +258,6 @@
     }
   \end{minipage}\par
 \end{entries}
-
-\section{助教经历\texorpdfstring{\hfill{\normalfont\footnotesize\color{authorgray}浙江大学}}{}}
-\begin{itemize}[leftmargin=0pt, labelwidth=0pt, labelindent=0pt, labelsep=0pt, label={}, itemsep=4.2pt, topsep=3.4pt]
-  \item\small \hspace*{-0.45em}\textbf{《高级数据结构》}（2025 / 2026）、\textbf{《计算机视觉》}（2024）、\textbf{《优化基本理论与方法》}（2024）
-  \item\small \hspace*{-0.45em}\textbf{《计算机系统 III：操作系统内核设计》}（2024）、\textbf{《HPC 101 超算队暑期实训》}（2023 / 2024）
-\end{itemize}
 
 \section{荣誉奖项}
 \begin{bullets}
