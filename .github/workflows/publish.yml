@@ -1,5 +1,7 @@
 # Compiles the English CV on every push to main and publishes it to GitHub Pages.
-# The Chinese CV (cv_zh.tex) uses macOS system fonts, so it is built locally only.
+# The Chinese CV (cv_zh.tex) uses macOS system fonts (Songti SC, Kaiti SC), so it is
+# built locally and its PDF is committed; this workflow only copies it.
+# index.html sends visitors to cv_zh.pdf or cv.pdf by browser language.
 name: Publish CV
 
 on:
@@ -21,6 +23,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check cv_zh.pdf is not older than cv_zh.tex
+        run: |
+          tex=$(git log -1 --format=%ct -- cv_zh.tex)
+          pdf=$(git log -1 --format=%ct -- cv_zh.pdf)
+          if [ "${pdf:-0}" -lt "$tex" ]; then
+            echo "::warning file=cv_zh.pdf::cv_zh.pdf was last committed before cv_zh.tex; rebuild it locally with xelatex and commit it."
+          fi
 
       - name: Compile cv.tex
         uses: xu-cheng/latex-action@v4
@@ -30,14 +42,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p site
-          cp cv.pdf site/cv.pdf
-          cat > site/index.html <<'EOF'
-          <!DOCTYPE html>
-          <meta charset="utf-8">
-          <meta http-equiv="refresh" content="0; url=cv.pdf">
-          <title>Hua Geng - CV</title>
-          <a href="cv.pdf">cv.pdf</a>
-          EOF
+          cp cv.pdf cv_zh.pdf index.html site/
 
       - uses: actions/configure-pages@v6
 
@@ -50,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}cv.pdf
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5

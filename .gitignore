@@ -11,3 +11,6 @@
 
 # Build outputs (published by GitHub Actions)
 *.pdf
+
+# The Chinese CV needs macOS fonts, so its PDF is built locally and committed.
+!cv_zh.pdf

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hua Geng - CV</title>
+<script>
+  // Serve the Chinese CV when the browser's preferred language is Chinese,
+  // otherwise the English one. ?lang=zh or ?lang=en overrides the browser.
+  (function () {
+    var lang = new URLSearchParams(location.search).get('lang') ||
+      (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    location.replace(/^zh\b/i.test(lang) ? 'cv_zh.pdf' : 'cv.pdf');
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=cv.pdf"></noscript>
+</head>
+<body>
+<p><a href="cv.pdf">English CV</a> · <a href="cv_zh.pdf" lang="zh-CN">中文简历</a></p>
+</body>
+</html>
